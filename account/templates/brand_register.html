@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brand Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fdf1f5;
+            margin: 0;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 90%;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #a83263;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: #b83b70;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8e2854;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error, .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #a83263;
+        }
+    </style>
+</head>
+
+<body>
+{% csrf_token %}
+<div class="container">
+
+    <h2>Brand Registration</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'accounts:brand_register' %}">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="brand_name"
+               placeholder="Brand Name"
+               required>
+
+        <textarea name="description"
+                  placeholder="Brand Description"
+                  required></textarea>
+
+        <input type="email"
+               name="official_email"
+               placeholder="Official Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm Password"
+               required>
+
+        <button type="submit">Register Brand</button>
+
+    </form>
+
+    <div class="links">
+
+        <p>Already registered?
+            <a href="{% url 'accounts:brand_login' %}">
+                Brand Login
+            </a>
+        </p>
+
+        <a href="{% url 'accounts:welcome' %}">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

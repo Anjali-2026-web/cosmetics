@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | Cosmetic Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff7fa;
+            margin: 0;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #8e3561;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .brand-title {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #b85c87;
+        }
+
+        .main-content {
+            padding: 35px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #9d416e, #d77fa5);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .dashboard-card h5 {
+            color: #8e3561;
+            font-weight: 600;
+        }
+
+        .profile-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-label {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .profile-value {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .action-btn {
+            background: #a84473;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-btn:hover {
+            background: #823052;
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-3 col-lg-2 sidebar">
+
+            <div class="brand-title">
+                Cosmetic Hub
+            </div>
+
+            <a href="{% url 'accounts:user_dashboard' %}" class="active">
+                Dashboard
+            </a>
+
+            <a href="#profile">
+                My Profile
+            </a>
+
+            <a href="#features">
+                Explore Features
+            </a>
+
+            <a href="{% url 'accounts:welcome' %}">
+                Logout
+            </a>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-9 col-lg-10 main-content">
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome-card">
+
+                <h2>Welcome, {{ request.user.username }}!</h2>
+
+                <p class="mb-0">
+                    Welcome to Cosmetic Hub. Discover products and
+                    explore cosmetic shades that match your skin tone.
+                </p>
+
+            </div>
+
+
+            <!-- DASHBOARD CARDS -->
+            <h4 class="mb-4">My Dashboard</h4>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <h5>My Profile</h5>
+                        <p class="text-muted">
+                            View your personal account information.
+                        </p>
+                        <a href="#profile" class="action-btn">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <h5>Find My Shade</h5>
+                        <p class="text-muted">
+                            Discover shades based on your skin depth
+                            and undertone.
+                        </p>
+                        <a href="#features" class="action-btn">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="dashboard-card">
+                        <h5>Explore Products</h5>
+                        <p class="text-muted">
+                            Browse foundations, concealers and lipsticks.
+                        </p>
+                        <a href="#features" class="action-btn">
+                            Explore
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE DETAILS -->
+            <div class="profile-section mb-4" id="profile">
+
+                <h4 class="mb-4">My Profile Details</h4>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="profile-label">Username</div>
+                        <div class="profile-value">
+                            {{ request.user.username }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-label">Email Address</div>
+                        <div class="profile-value">
+                            {{ request.user.email }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-label">Date of Birth</div>
+                        <div class="profile-value">
+                            {% if customer %}
+                                {{ customer.dob|date:"d M Y" }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-label">Registered On</div>
+                        <div class="profile-value">
+                            {% if customer %}
+                                {{ customer.registered_on|date:"d M Y" }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURES -->
+            <div id="features">
+
+                <h4 class="mb-4">Explore Cosmetic Hub</h4>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Shade Matcher</h5>
+                            <p class="text-muted">
+                                Find suitable cosmetic shades using
+                                your undertone and skin depth.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Product Collection</h5>
+                            <p class="text-muted">
+                                Explore foundations, concealers
+                                and lipsticks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Sample Kit</h5>
+                            <p class="text-muted">
+                                Discover sample shades and create
+                                your personalized kit.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="text-center text-muted mt-5">
+                <small>© 2026 Cosmetic Hub. All rights reserved.</small>
+            </footer>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

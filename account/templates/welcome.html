@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome - Cosmetic Shade Matcher</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fdf1f5;
+            color: #444;
+        }
+
+        header {
+            background: #a83263;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .hero h1 {
+            color: #a83263;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 35px 20px 70px;
+        }
+
+        .card {
+            background: white;
+            width: 330px;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #a83263;
+        }
+
+        .card p {
+            line-height: 1.6;
+            min-height: 75px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            background: #b83b70;
+            color: white;
+            padding: 13px;
+            margin-top: 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #8e2854;
+        }
+
+        .secondary {
+            background: white;
+            color: #a83263;
+            border: 1px solid #a83263;
+        }
+
+        .secondary:hover {
+            background: #fce4ed;
+        }
+
+        footer {
+            background: #a83263;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media(max-width: 600px) {
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>Cosmetic Shade Matcher</h2>
+
+    <span>Discover Your Perfect Shade</span>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Welcome to Cosmetic Shade Matcher</h1>
+
+    <p>
+        Discover cosmetics that complement your natural skin tone
+        and undertone. Explore foundations, concealers and lipsticks
+        with personalized shade recommendations.
+        Find your perfect match and enjoy a personalized beauty
+        experience.
+    </p>
+
+</section>
+
+
+<section class="cards">
+
+    <!-- CUSTOMER SECTION -->
+
+    <div class="card">
+
+        <h2>Customer</h2>
+
+        <p>
+            Find your perfect cosmetic shade based on your skin depth
+            and undertone. Explore products and discover personalized
+            recommendations.
+        </p>
+
+        <a href="{% url 'accounts:user_login' %}"
+           class="btn">
+            Customer Login
+        </a>
+
+        <a href="{% url 'accounts:user_register' %}"
+           class="btn secondary">
+            Customer Registration
+        </a>
+
+    </div>
+
+
+    <!-- BRAND SECTION -->
+
+    <div class="card">
+
+        <h2>Brand</h2>
+
+        <p>
+            Register your cosmetic brand, showcase your products
+            and manage your product catalogue through our platform.
+        </p>
+
+        <a href="{% url 'accounts:brand_login' %}"
+           class="btn">
+            Brand Login
+        </a>
+
+        <a href="{% url 'accounts:brand_register' %}"
+           class="btn secondary">
+            Brand Registration
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        &copy; 2026 Cosmetic Shade Matcher.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+
+</html>
